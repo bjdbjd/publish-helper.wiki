@@ -1,6 +1,6 @@
 Welcome to the publish-helper-movie wiki!
 
-![主界面](https://img.agsvpt.com/i/2024/01/12/2fmu.png)
+![主界面](https://img.agsvpt.com/i/2024/02/13/1o35id.png)
 ![设置界面](https://img.agsvpt.com/i/2024/01/12/cyu.png)
 
 目前的一些简单的功能有：
