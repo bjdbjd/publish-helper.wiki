@@ -1,7 +1,7 @@
 Welcome to the publish-helper-movie wiki!
 
 ![主界面](https://img.agsvpt.com/i/2024/02/13/1o35id.png)
-![设置界面](https://img.agsvpt.com/i/2024/01/12/cyu.png)
+![设置界面](https://img.agsvpt.com/i/2024/02/13/8ldu4.png)
 
 目前的一些简单的功能有：
 1.自动获取Pt-Gen简介信息（需要Pt-Gen Api）
