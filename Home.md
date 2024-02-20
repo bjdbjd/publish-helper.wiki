@@ -34,7 +34,9 @@ Welcome to the publish-helper wiki!
 ![](https://img.agsvpt.com/i/2024/02/20/6pg.png)
 
 Pt-Gen的Api网上有很多，可以自己找。预设是末日种子库的Pt-Gen，高峰期有一些不稳定，还是表达感谢！
-目前支持的免费公共图床：https://freeimage.host/
+目前支持的免费公共图床：
+https://freeimage.host/
+https://imgbb.com/
 图床Api的地址和密钥注册账号后左上角获取。
 发布组、参数信息等都可以到static文件夹内的json文件自定义。
 剧集批量重命名需要自己先排好序，在文件夹里面按照名称排序，顺序如果没问题，就可以使用了。
