@@ -41,6 +41,11 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 解压下载后的zip压缩包，获取解压后的文件夹，并且储存到你想要存的地方。
 ![JXRmE4R.png](https://iili.io/JXRmE4R.png)
 
+### 3. 运行软件
+
+打开解压后的Publish Helper文件夹，双击运行**Publish Helper.exe**应用程序，耐心等待软件启动。
+![JXRmPje.png](https://iili.io/JXRmPje.png)
+
 ## 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以使用此软件或二次开发用于任何**非盈利性**目的。
 软件在[Releases](https://gitee.com/bjdbjd/publish-helper/releases)中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
