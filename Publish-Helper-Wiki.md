@@ -160,6 +160,7 @@ PS：熟练后可以尝试**一键启动**。
 
 ## 我在获取文件名称时，分辨率或者音频编码不能正确识别
 ![JX7fUDx.png](https://iili.io/JX7fUDx.png)
+
 用记事本打开`static/abbreviation.json`，按照格式添加你想要识别的内容，**视频编解码**、**色深**、**HDR信息**、**帧数信息**、**音频信息**、**声道数同理**，均可自定义。
 ![JX7qR5u.png](https://iili.io/JX7qR5u.png)
 
