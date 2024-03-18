@@ -20,11 +20,11 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 ![JXRiDV2.png](https://iili.io/JXRiDV2.png)
 **设置界面：**
 常规：
-![JXRLYIj.png](https://iili.io/JXRLYIj.png)
+![JXRQhc7.png](https://iili.io/JXRQhc7.png)
 命名：
-
+![JXRZoU7.png](https://iili.io/JXRZoU7.png)
 上传：
-
+![JXRZIRe.png](https://iili.io/JXRZIRe.png)
 ## 软件的安装
 
 
