@@ -1,7 +1,12 @@
 ### 前言
+# 一些废话
 经过几个月的实际使用，修复了无数bug，现在我们的**Publish Helper**迎来了全新版本！
 一个软件就可以支持**电影、剧集、竖屏短剧**的处理。经过此软件处理的资源可以使用NT、MP、MS等自动化软件**完美刮削**，处理后可以**直接发布**。
+# 软件界面预览图
+
+### 软件的安装
+
 
 ### 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以使用此软件或二次开发用于任何**非盈利性**目的。
-软件在**[https://github.com/bjdbjd/publish-helper/releases](Releases)**中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
+软件在[https://github.com/bjdbjd/publish-helper/releases](Releases)中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
