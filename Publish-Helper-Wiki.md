@@ -30,7 +30,9 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 ![JXRZIRe.png](https://iili.io/JXRZIRe.png)
 ## 软件的安装
 
-
+1. 打开本仓库[Releases](https://github.com/bjdbjd/publish-helper/releases)，下载最新的zip文件。
+![JXRD1ta.png](https://iili.io/JXRD1ta.png)
+如果中国大陆GitHub下载缓慢，可访问Gitee仓库：[Releases](https://gitee.com/bjdbjd/publish-helper/releases)，内容会同步更新
 ## 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以使用此软件或二次开发用于任何**非盈利性**目的。
 软件在[https://github.com/bjdbjd/publish-helper/releases](Releases)中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
