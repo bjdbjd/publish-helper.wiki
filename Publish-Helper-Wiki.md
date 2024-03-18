@@ -12,6 +12,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 ### 软件界面预览图
 **主界面：**
+
 电影：
 ![JXRij8g.png](https://iili.io/JXRij8g.png)
 剧集：
@@ -19,6 +20,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 短剧：
 ![JXRiDV2.png](https://iili.io/JXRiDV2.png)
 **设置界面：**
+
 常规：
 ![JXRQhc7.png](https://iili.io/JXRQhc7.png)
 命名：
