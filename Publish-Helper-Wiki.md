@@ -8,9 +8,22 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 在v1.2.6版本重构了所有的命名逻辑代码，命名不再是固定格式，用户可以根据自己的需求去自定义命名规则。
 
-在v1.3.0版本适配了基于auto feed脚本的将信息一键上传功能，在这里感谢脚本作者明日大佬和脚本的维护者N佬！
+在v1.3.0版本适配了基于auto feed脚本的将信息一键上传功能，在这里感谢脚本作者明日大佬和脚本维护者N佬！
 
 ### 软件界面预览图
+**主界面：**
+电影：
+![JXRij8g.png](https://iili.io/JXRij8g.png)
+剧集：
+![JXRiUPI.png](https://iili.io/JXRiUPI.png)
+短剧：
+![JXRiDV2.png](https://iili.io/JXRiDV2.png)
+**设置界面：**
+常规：
+![JXRLYIj.png](https://iili.io/JXRLYIj.png)
+命名：
+
+上传：
 
 ## 软件的安装
 
