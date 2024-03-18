@@ -46,7 +46,9 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 ## 1. 下载软件
 
 打开本仓库[Releases](https://github.com/bjdbjd/publish-helper/releases)，下载最新的zip文件。
+
 ![JXRD1ta.png](https://iili.io/JXRD1ta.png)
+
 如果中国大陆GitHub下载缓慢，可访问Gitee仓库[Releases](https://gitee.com/bjdbjd/publish-helper/releases)，内容会同步更新。
 
 ## 2. 解压软件
@@ -70,6 +72,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 ### 常规
 ![JXRQhc7.png](https://iili.io/JXRQhc7.png)
+
 如上图所示，这个页面是**常规设置页面**，内部包含一些基本的参数设置，下面将一一讲述其功能。
 
 1. PT Gen地址：PT Gen是一个开源的Api接口方案，对其发送资源的豆瓣链接或者IMDb链接即可获取一定格式的资源简介信息，本软件通过此接口获取资源信息。有很多公共开放的PT Gen接口，例如
@@ -93,6 +96,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 ### 命名
 ![JXRZoU7.png](https://iili.io/JXRZoU7.png)
+
 如上图所示，这个页面是**命名规则设置页面**，用于自定义的命名规则。本页面有三个子页面，可以分别对**电影**、**剧集**和**短剧**设置命名规则。
 
 每个子页面都有三个栏目，分别对**主标题**、**副标题**和**文件名**定义命名规则。默认我已经填好了一个比较普遍认同的命名规则，参考的是**末日种子库官方WiKi**。如果您需要自定义，可以参考格式对其进行修改，下方的**占位符**可以用于替换可识别的信息。
@@ -101,6 +105,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 ### 上传
 ![JXRZIRe.png](https://iili.io/JXRZIRe.png)
+
 如上图所示，这个页面是**上传设置页面**，用于设置上传规则。
 
 在使用此软件的一键上传功能前，您需要在您的浏览器中安装最新版本的[auto_feed](https://greasyfork.org/zh-CN/scripts/424132-auto-feed)脚本，具体脚本安装过程省略。
@@ -129,16 +134,19 @@ PS：熟练后可以尝试**一键启动**。
 
 ### 剧集
 逻辑大体与电影相同，批量命名时默认按文件名排序，使用前可以在资源管理器里**检查一下文件顺序**是否错误。季数请手动选择，如果不是从第一集开始，请手动设置开始集数。
+
 ![JX5Q67t.png](https://iili.io/JX5Q67t.png)
 
 ### 短剧
 逻辑大体与剧集相同，短剧指没有**被豆瓣收录的资源**，兼容横竖屏。您需要手动输入**年份**、**季数**、**简介**、**上传封面**和**选择类型**。
+
 ![JX5taob.png](https://iili.io/JX5taob.png)
 
 # Q&A
 
 ## 我想修改默认的小组选项，从而适配我的站点
 用记事本打开`static/team.json`，按照格式修改成你想要的内容，**资源来源**、**短剧类型**同理，均可自定义。
+
 ![JX798gf.png](https://iili.io/JX798gf.png)
 
     {
@@ -152,6 +160,7 @@ PS：熟练后可以尝试**一键启动**。
 
 ## 我在获取文件名称时，我想使用H.264、H.265来代替AVC、HEVC
 用记事本打开`static/abbreviation.json`，按照格式修改成你想要识别的内容。
+
 ![JX7F2Uu.png](https://iili.io/JX7F2Uu.png)
 
         "HEVC": "H.265",
@@ -159,9 +168,11 @@ PS：熟练后可以尝试**一键启动**。
         "你想修改的信息": "你想要的信息",
 
 ## 我在获取文件名称时，分辨率或者音频编码不能正确识别
+
 ![JX7fUDx.png](https://iili.io/JX7fUDx.png)
 
 用记事本打开`static/abbreviation.json`，按照格式添加你想要识别的内容，**视频编解码**、**色深**、**HDR信息**、**帧数信息**、**音频信息**、**声道数同理**，均可自定义。
+
 ![JX7qR5u.png](https://iili.io/JX7qR5u.png)
 
         "1 920 pixels": "1080p",
@@ -174,6 +185,7 @@ PS：熟练后可以尝试**一键启动**。
 
 ## 我在获取文件名称时，不想表示24FPS的信息
 用记事本打开`static/abbreviation.json`，按照以下格式填写代码。
+
 ![JX7oEZJ.png](https://iili.io/JX7oEZJ.png)
 
         "24.000 FPS": "",
@@ -181,4 +193,4 @@ PS：熟练后可以尝试**一键启动**。
 
 # 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以使用此软件或二次开发用于任何**非盈利性**目的。
-软件在[Releases](https://github.com/bjdbjd/publish-helper/releases)中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
+软件在[Releases](https://github.com/bjdbjd/publish-helper/releases)中自行下载，**如果帮助到您请帮忙在[GitHub仓库](https://github.com/bjdbjd/publish-helper/)点个Star**，非常感谢！
