@@ -30,10 +30,15 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 ![JXRZIRe.png](https://iili.io/JXRZIRe.png)
 ## 软件的安装
 
-1. 打开本仓库[Releases](https://github.com/bjdbjd/publish-helper/releases)，下载最新的zip文件。
+### 1. 下载软件
+
+打开本仓库[Releases](https://github.com/bjdbjd/publish-helper/releases)，下载最新的zip文件。
 ![JXRD1ta.png](https://iili.io/JXRD1ta.png)
 如果中国大陆GitHub下载缓慢，可访问Gitee仓库：[Releases](https://gitee.com/bjdbjd/publish-helper/releases)，内容会同步更新。
-2. 解压下载后的zip压缩包，获取解压后的文件夹，并且储存到你想要存的地方。
+
+### 2. 解压软件
+
+解压下载后的zip压缩包，获取解压后的文件夹，并且储存到你想要存的地方。
 ![JXRmE4R.png](https://iili.io/JXRmE4R.png)
 
 ## 结语
