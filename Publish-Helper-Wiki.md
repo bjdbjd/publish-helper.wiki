@@ -4,4 +4,4 @@
 
 ### 结语
 本软件永久免费开源，作为一个自动处理视频资源的解决办法，任何组织和个人可以使用此软件或二次开发用于任何非盈利性目的。
-软件在Releases中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
+软件在[https://github.com/bjdbjd/publish-helper/releases](Releases)中自行下载，**如果帮助到您请帮忙在GitHub仓库点个Star**，非常感谢！
