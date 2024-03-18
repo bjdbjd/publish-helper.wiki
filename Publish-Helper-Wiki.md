@@ -19,6 +19,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 ![JXRiUPI.png](https://iili.io/JXRiUPI.png)
 短剧：
 ![JXRiDV2.png](https://iili.io/JXRiDV2.png)
+
 **设置界面：**
 
 常规：
