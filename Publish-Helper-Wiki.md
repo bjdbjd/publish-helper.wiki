@@ -71,7 +71,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 我们先从设置开始了解Publish Helper。
 
 ### 常规
-![JXRQhc7.png](https://iili.io/JXRQhc7.png)
+![JXMekFV.png](https://iili.io/JXMekFV.png)
 
 如上图所示，这个页面是**常规设置页面**，内部包含一些基本的参数设置，下面将一一讲述其功能。
 
@@ -161,7 +161,7 @@ PS：熟练后可以尝试**一键启动**。
 ## 我在获取文件名称时，我想使用H.264、H.265来代替AVC、HEVC
 用记事本打开`static/abbreviation.json`，按照格式修改成你想要识别的内容。
 
-![JX7F2Uu.png](https://iili.io/JX7F2Uu.png)
+![JXMeJ3B.png](https://iili.io/JXMeJ3B.png)
 
         "HEVC": "H.265",
         "AVC": "H.264",
