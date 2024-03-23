@@ -28,9 +28,44 @@ Base URLs:
 
 # Authentication
 
-# Default
+# API
 
-# api
+## GET Demo
+
+GET /api/testDemo
+
+> 返回示例
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "code": "string",
+    "message": "string",
+    "xxxx": "string"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» xxxx|string|true|none|xxx|none|
+|» success|boolean|true|none|是否成功|true代表请求成功|
 
 ## GET 获取MediaInfo
 
