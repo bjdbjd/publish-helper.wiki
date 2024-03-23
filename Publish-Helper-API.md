@@ -16,7 +16,7 @@ code_clipboard: true
 highlight_theme: darkula
 headingLevel: 2
 generator: "@tarslib/widdershins v4.0.22"
-https://[apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1/api-158360940](https://apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1/api-158360940)
+  - https://[apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1/api-158360940](https://apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1/api-158360940)
 
 ---
 
