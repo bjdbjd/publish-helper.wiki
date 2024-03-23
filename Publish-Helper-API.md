@@ -108,8 +108,8 @@ GET /api/getScreenshot
 |screenshotPath|query|string| 否 |图片储存路径（文件夹）|
 |screenshotNumber|query|string| 否 |获取的图片数量（0-5）|
 |screenshotThreshold|query|string| 否 |关键帧复杂度（不建议大于50）|
-|screenshotStart|query|string| 否 |截图开始位置的百分比（小数表示）|
-|screenshotEnd|query|string| 否 |截图结束位置的百分比（小数表示）|
+|screenshotStartPercentage|query|string| 否 |截图开始位置的百分比（小数表示）|
+|screenshotEndPercentage|query|string| 否 |截图结束位置的百分比（小数表示）|
 |screenshotMinInterval|query|string| 否 |最小帧间隔百分比（小数表示）|
 
 > 返回示例
@@ -166,7 +166,29 @@ GET /api/getScreenshot
     "screenshotNumber": "0",
     "screenshotPath": ""
   },
+  "message": "截图起始点和终止点不能小于0或大于1。",
+  "success": false
+}
+```
+
+```json
+{
+  "data": {
+    "screenshotNumber": "0",
+    "screenshotPath": ""
+  },
   "message": "一次获取的截图数量不能大于5张。",
+  "success": false
+}
+```
+
+```json
+{
+  "data": {
+    "screenshotNumber": "0",
+    "screenshotPath": ""
+  },
+  "message": "截图起始点不能大于终止点。",
   "success": false
 }
 ```
