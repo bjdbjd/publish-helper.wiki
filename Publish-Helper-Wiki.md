@@ -20,7 +20,7 @@
 
 以上的所有功能均可以**独立运行**，各位可以根据需要选择使用不同的功能，点击对应功能下方的按钮即可，也可以**一键启动**所有功能。此软件的用途不局限于发布原创资源，如果您转载资源时遇到了**图片失效**、**简介不规范**、**缺少MediaInfo**，或者已下载的资源**命名不规范**导致**无法刮削**，均可以使用此软件的独立功能帮助您。
 
-## 一些碎碎念
+## 一些废话
 v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目，经过几个月的实际使用，修复了无数bug，现在我们的**Publish Helper**迎来了全新版本！
 
 现在的PH：一个软件就可以支持**电影、剧集、短剧**的处理。经过此软件处理的资源可以使用NT、MP、MS等自动化软件**完美刮削**，处理后可以**一键发布**。
@@ -46,11 +46,11 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 ## 1. 下载软件
 
-打开本仓库[Releases](https://github.com/bjdbjd/publish-helper/releases)，下载最新的zip文件。
+打开本仓库[Releases](https://github.com/publish-helper/publish-helper-gui/releases)，下载最新的zip文件。
 
 ![JXRD1ta.png](https://iili.io/JXRD1ta.png)
 
-如果中国大陆GitHub下载缓慢，可访问Gitee仓库[Releases](https://gitee.com/bjdbjd/publish-helper/releases)，内容会同步更新。
+如果中国大陆GitHub下载缓慢，可访问Gitee仓库[Releases](https://gitee.com/publish-helper/publish-helper-gui/releases)，内容会同步更新。
 
 ## 2. 解压软件
 
@@ -202,4 +202,4 @@ PS：熟练后可以尝试**一键启动**。
 
 # 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以在遵守**GPL-3.0开源协议**的前提下使用此软件或二次开发用于任何**非盈利性**目的。
-软件在[Releases](https://github.com/bjdbjd/publish-helper/releases)中自行下载，**如果帮助到您请帮忙在[GitHub仓库](https://github.com/bjdbjd/publish-helper/)点个Star**，非常感谢！
+软件在[Releases](https://github.com/publish-helper/publish-helper-gui/releases)中自行下载，**如果帮助到您请帮忙在[GitHub仓库](https://github.com/publish-helper/publish-helper-gui/)点个Star**，非常感谢！
