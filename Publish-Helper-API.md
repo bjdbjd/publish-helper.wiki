@@ -16,7 +16,6 @@ code_clipboard: true
 highlight_theme: darkula
 headingLevel: 2
 generator: "@tarslib/widdershins v4.0.22"
-  - https://[apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1/api-158360940](https://apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1/api-158360940)
 
 ---
 
@@ -29,6 +28,64 @@ Base URLs:
 # Authentication
 
 # API
+
+## GET 上传图片到图床
+
+GET /api/uploadPicture
+
+用于上传本地图片到图床，您需要传入一个本地文件路径，在上传图片完毕后会返回bbcode格式的图片Url。
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|picturePath|query|string| 是 |本地图片路径|
+|pictureBedApiUrl|query|string| 否 |图床Api接口地址（如果为空，则自动从后台读取）|
+|pictureBedApiToken|query|string| 否 |图床Api接口密钥（如果为空，则自动从后台读取）|
+
+> 返回示例
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "string",
+    "pictureUrl": "string"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» pictureUrl|string|true|none|图片Url|用于返回bbcode格式的图片Url|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|GENERAL_ERROR|
 
 ## GET 获取MediaInfo
 
@@ -116,19 +173,19 @@ GET /api/getMediaInfo
 
 GET /api/getScreenshot
 
-用于对视频进行截图，返回图片存储在本地的地址。（如果不带存储路径、数量、起止时间、复杂度信息，则自动从后台读取）
+用于对视频进行截图，返回图片存储在本地的地址。
 
 ### 请求参数
 
 |名称|位置|类型|必选|说明|
 |---|---|---|---|---|
 |path|query|string| 是 |视频路径（也可以是上级文件夹）|
-|screenshotPath|query|string| 否 |图片储存路径（文件夹）|
-|screenshotNumber|query|string| 否 |获取的图片数量（0-5）|
-|screenshotThreshold|query|string| 否 |关键帧复杂度（不建议大于50）|
-|screenshotStartPercentage|query|string| 否 |截图开始位置的百分比（小数表示）|
-|screenshotEndPercentage|query|string| 否 |截图结束位置的百分比（小数表示）|
-|screenshotMinInterval|query|string| 否 |最小帧间隔百分比（小数表示）|
+|screenshotStoragePath|query|string| 否 |图片储存路径（文件夹）（如果为空，则自动从后台读取）|
+|screenshotNumber|query|string| 否 |获取的图片数量（0-5）（如果为空，则自动从后台读取）|
+|screenshotThreshold|query|string| 否 |关键帧复杂度（不建议大于50）（如果为空，则自动从后台读取）|
+|screenshotStartPercentage|query|string| 否 |截图开始位置的百分比（小数表示）（如果为空，则自动从后台读取）|
+|screenshotEndPercentage|query|string| 否 |截图结束位置的百分比（小数表示）（如果为空，则自动从后台读取）|
+|screenshotMinInterval|query|string| 否 |最小帧间隔百分比，默认0.01（小数表示）（如果为空，则自动从后台读取）|
 
 > 返回示例
 
@@ -259,30 +316,42 @@ GET /api/getScreenshot
 
 GET /api/getThumbnail
 
-用于对视频进行生成缩略图，返回图片存储在本地的地址。（如果不带存储路径、横向图片数量、纵向图片数量、起止时间信息，则自动从后台读取）
+用于对视频进行生成缩略图，返回图片存储在本地的地址。
 
 ### 请求参数
 
 |名称|位置|类型|必选|说明|
 |---|---|---|---|---|
 |path|query|string| 是 |视频路径（也可以是上级文件夹）|
-|screenshotPath|query|string| 否 |图片储存路径（文件夹）|
-|thumbnailRows|query|string| 否 |缩略图横向数量（建议1-5）|
-|thumbnailCols|query|string| 否 |缩略图纵向数量（建议1-5）|
-|screenshotStartPercentage|query|string| 否 |截图开始位置的百分比（小数表示）|
-|screenshotEndPercentage|query|string| 否 |截图结束位置的百分比（小数表示）|
+|screenshotStoragePath|query|string| 否 |图片储存路径（文件夹）（如果为空，则自动从后台读取）|
+|thumbnailRows|query|string| 否 |缩略图横向数量（建议1-5）（如果为空，则自动从后台读取）|
+|thumbnailCols|query|string| 否 |缩略图纵向数量（建议1-5）（如果为空，则自动从后台读取）|
+|screenshotStartPercentage|query|string| 否 |截图开始位置的百分比（小数表示）（如果为空，则自动从后台读取）|
+|screenshotEndPercentage|query|string| 否 |截图结束位置的百分比（小数表示）（如果为空，则自动从后台读取）|
 
 > 返回示例
 
-> 200 Response
+> 成功
 
 ```json
 {
   "data": {
     "code": "OK",
-    "message": "string",
-    "thumbnailPath": "string",
-    "videoPath": "string"
+    "message": "获取截图成功。",
+    "thumbnailPath": "D:/pic/20240324-234946-502314.png",
+    "videoPath": "D:/video/1.mp4"
+  },
+  "success": true
+}
+```
+
+```json
+{
+  "data": {
+    "code": "VALUE_RANGE_ERROR",
+    "message": "缩略图横向、纵向数量均需要大于0。",
+    "thumbnailPath": "",
+    "videoPath": ""
   },
   "success": true
 }
@@ -346,7 +415,7 @@ GET /api/getVideoInfo
     "hdrFormat": "string",
     "frameRate": "string",
     "audioCodec": "string",
-    "channel": "string"
+    "channels": "string"
   },
   "success": true
 }
@@ -374,7 +443,7 @@ GET /api/getVideoInfo
 |»» hdrFormat|string|true|none|视频HDR格式|none|
 |»» frameRate|string|true|none|视频帧率|none|
 |»» audioCodec|string|true|none|音频编码格式|none|
-|»» channel|string|true|none|声道数|none|
+|»» channels|string|true|none|声道数|none|
 |» success|boolean|true|none|是否成功|True代表成功，False代表失败|
 
 #### 枚举值
@@ -392,14 +461,14 @@ GET /api/getVideoInfo
 
 GET /api/getPtGenDescription
 
-用于获取PT-Gen简介信息。（如果不带PT-Gen接口信息，则自动从后台读取）
+用于获取PT-Gen简介信息。
 
 ### 请求参数
 
 |名称|位置|类型|必选|说明|
 |---|---|---|---|---|
 |resourceUrl|query|string| 是 |资源的豆瓣链接|
-|ptGenApiUrl|query|string| 否 |PT-Gen接口地址|
+|ptGenApiUrl|query|string| 否 |PT-Gen接口地址（如果为空，则自动从后台读取）|
 
 > 返回示例
 
@@ -570,6 +639,151 @@ GET /api/getPtGenInfo
 |code|MISSING_REQUIRED_PARAMETER|
 |code|GENERAL_ERROR|
 
+## GET 制作种子
+
+GET /api/makeTorrent
+
+此方法用于将一个文件夹制作种子，如果您传入的path是一个文件路径，则默认对其上级文件夹制作种子。
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|path|query|string| 是 |文件/文件夹路径，如果是文件，则对其上级目录做种|
+|torrentStoragePath|query|string| 否 |储存种子的文件夹路径（如果为空，则自动从后台读取）|
+
+> 返回示例
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "string",
+    "torrentPath": "string"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» torrentPath|string|true|none|种子路径|制作的种子路径|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|GENERAL_ERROR|
+
+## GET 通过模板获取命名
+
+GET /api/getNameFromTemplate
+
+通过命名模板获取命名。
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|template|query|string| 是 |模板名|
+|english_title|query|string| 否 |英文名|
+|original_title|query|string| 否 |原始名|
+|season|query|string| 否 |季（两位，不足补0，不带E）（仅剧集需要填写）|
+|episode|query|string| 否 |集（两位以上，不足补0，不带S）（自动识别，无需填写）|
+|year|query|string| 否 |年代（无单位）|
+|video_format|query|string| 否 |视频分辨率|
+|source|query|string| 否 |资源来源|
+|video_codec|query|string| 否 |视频编码格式|
+|bit_depth|query|string| 否 |视频色深|
+|hdr_format|query|string| 否 |视频HDR格式|
+|frame_rate|query|string| 否 |视频帧数信息|
+|audio_codec|query|string| 否 |音频编码|
+|channels|query|string| 否 |声道数|
+|team|query|string| 否 |制作组|
+|other_titles|query|string| 否 |其他标题（用' / '分隔）|
+|season_number|query|string| 否 |季数（纯数字，不补0，不带E）（仅剧集需要填写）|
+|total_episode|query|string| 否 |总集数（全n集/第m-n集，取决于是否开始于第1集）（仅剧集需要填写）|
+|type|query|string| 否 |短剧来源类型（仅短剧需要填写）|
+|category|query|string| 否 |影片类型（用' / '分隔）|
+|actors|query|string| 否 |演员（用' / '分隔）|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|template|main_title_movie|
+|template|second_title_movie|
+|template|file_name_movie|
+|template|main_title_tv|
+|template|second_title_tv|
+|template|file_name_tv|
+|template|main_title_playlet|
+|template|second_title_playlet|
+|template|file_name_playlet|
+
+> 返回示例
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "string"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|GENERAL_ERROR|
+
 # 数据模型
 
 <h2 id="tocS_response">response</h2>
@@ -631,4 +845,3 @@ GET /api/getPtGenInfo
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
 |code|GENERAL_ERROR|
-
