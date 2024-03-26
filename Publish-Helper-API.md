@@ -29,9 +29,9 @@ Base URLs:
 
 # API
 
-## GET 上传图片到图床
+## POST 上传图片到图床
 
-GET /api/uploadPicture
+POST /api/uploadPicture
 
 用于上传本地图片到图床，您需要传入一个本地文件路径，在上传图片完毕后会返回bbcode格式的图片Url。
 
@@ -85,6 +85,123 @@ GET /api/uploadPicture
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|GENERAL_ERROR|
+
+## GET 获取总集数信息
+
+GET /api/getTotalEpisode
+
+获取一个文件夹里的总集数信息，用于服务接口"/api/getNameFromTemplate"（全n集/第m-n集，取决于是否开始于第1集）。
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|folderPath|query|string| 是 |剧集所在文件夹|
+|episodeStartNumber|query|string| 否 |起始集数，如果是从头开始就是1，不要补0|
+
+> 返回示例
+
+> 成功
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "获取集数信息成功。",
+    "totalEpisode": "第2-4集"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» totalEpisode|string|true|none|总集数信息|总集数（全n集/第m-n集，取决于是否开始于第1集）|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
+|code|GENERAL_ERROR|
+
+## POST 剧集批量重命名
+
+POST /api/renameEpisode
+
+用于给剧集（短剧）批量重命名，
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|folderPath|query|string| 是 |剧集所在文件夹，注意里面的文件需要按照文件名排序|
+|newFileName|query|string| 是 |从/api/getNameFromTemplate获取的标准剧集文件名称，注意集数需要用@@代替|
+|episodeStartNumber|query|string| 否 |起始集数，如果是从头开始就是1，不要补0|
+
+> 返回示例
+
+> 成功
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "批量重命名成功。",
+    "newFolderPath": "D:/video/三体.Three-Body.S01.2023.2160p.WEB-DL.HEVC.10bit.HDR10.60FPS.DDP.5.1-AGSVWEB"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» newFolderPath|string|true|none|新文件夹路径|重命名后的新路径|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 获取MediaInfo
@@ -167,6 +284,7 @@ GET /api/getMediaInfo
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 获取截图
@@ -197,7 +315,7 @@ GET /api/getScreenshot
     "code": "OK",
     "message": "获取截图成功。",
     "screenshotNumber": "3",
-    "screenshotPath": "D:/pic/20240324-003521-028549.png\nD:/pic/20240324-003521-294683.png\nD:/pic/20240324-003521-843601.png\n",
+    "screenshotPath": "D:/pic/20240327-013256-984627.png\nD:/pic/20240327-013256-206734.png\nD:/pic/20240327-013256-286574.png",
     "videoPath": "D:/video/1.mp4"
   },
   "success": true
@@ -210,8 +328,8 @@ GET /api/getScreenshot
     "code": "OK",
     "message": "获取截图成功。",
     "screenshotNumber": "3",
-    "screenshotPath": "D:/pic/20240324-003547-628391.png\nD:/pic/20240324-003547-271406.png\nD:/pic/20240324-003547-085927.png\n",
-    "videoPath": "D:/video/1.mp4"
+    "screenshotPath": "D:/pic/20240327-013316-893710.png\nD:/pic/20240327-013316-786913.png\nD:/pic/20240327-013316-765841.png",
+    "videoPath": "D:/video/1 - 副本 (2).mp4"
   },
   "success": true
 }
@@ -310,6 +428,7 @@ GET /api/getScreenshot
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 获取缩略图
@@ -385,6 +504,7 @@ GET /api/getThumbnail
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 获取视频关键参数
@@ -455,6 +575,7 @@ GET /api/getVideoInfo
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 获取PT-Gen简介
@@ -556,6 +677,7 @@ GET /api/getPtGenDescription
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 获取PT-Gen关键信息
@@ -637,11 +759,12 @@ GET /api/getPtGenInfo
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
-## GET 制作种子
+## POST 制作种子
 
-GET /api/makeTorrent
+POST /api/makeTorrent
 
 此方法用于将一个文件夹制作种子，如果您传入的path是一个文件路径，则默认对其上级文件夹制作种子。
 
@@ -654,14 +777,14 @@ GET /api/makeTorrent
 
 > 返回示例
 
-> 200 Response
+> 成功
 
 ```json
 {
   "data": {
     "code": "OK",
-    "message": "string",
-    "torrentPath": "string"
+    "message": "制作种子成功。",
+    "torrentPath": "D:/torrent/video.torrent"
   },
   "success": true
 }
@@ -694,6 +817,7 @@ GET /api/makeTorrent
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 ## GET 通过模板获取命名
@@ -707,24 +831,24 @@ GET /api/getNameFromTemplate
 |名称|位置|类型|必选|说明|
 |---|---|---|---|---|
 |template|query|string| 是 |模板名|
-|english_title|query|string| 否 |英文名|
-|original_title|query|string| 否 |原始名|
+|englishTitle|query|string| 否 |英文名|
+|originalTitle|query|string| 否 |原始名|
 |season|query|string| 否 |季（两位，不足补0，不带E）（仅剧集需要填写）|
 |episode|query|string| 否 |集（两位以上，不足补0，不带S）（自动识别，无需填写）|
 |year|query|string| 否 |年代（无单位）|
-|video_format|query|string| 否 |视频分辨率|
+|videoFormat|query|string| 否 |视频分辨率|
 |source|query|string| 否 |资源来源|
-|video_codec|query|string| 否 |视频编码格式|
-|bit_depth|query|string| 否 |视频色深|
-|hdr_format|query|string| 否 |视频HDR格式|
-|frame_rate|query|string| 否 |视频帧数信息|
-|audio_codec|query|string| 否 |音频编码|
+|videoCodec|query|string| 否 |视频编码格式|
+|bitDepth|query|string| 否 |视频色深|
+|hdrFormat|query|string| 否 |视频HDR格式|
+|frameRate|query|string| 否 |视频帧数信息|
+|audioCodec|query|string| 否 |音频编码|
 |channels|query|string| 否 |声道数|
 |team|query|string| 否 |制作组|
-|other_titles|query|string| 否 |其他标题（用' / '分隔）|
-|season_number|query|string| 否 |季数（纯数字，不补0，不带E）（仅剧集需要填写）|
-|total_episode|query|string| 否 |总集数（全n集/第m-n集，取决于是否开始于第1集）（仅剧集需要填写）|
-|type|query|string| 否 |短剧来源类型（仅短剧需要填写）|
+|otherTitles|query|string| 否 |其他标题（用' / '分隔）|
+|seasonNumber|query|string| 否 |季数（纯数字，不补0，不带E）（仅剧集需要填写）|
+|totalEpisode|query|string| 否 |总集数（全n集/第m-n集，取决于是否开始于第1集）（仅剧集需要填写）|
+|playletSource|query|string| 否 |短剧来源类型（仅短剧需要填写）|
 |category|query|string| 否 |影片类型（用' / '分隔）|
 |actors|query|string| 否 |演员（用' / '分隔）|
 
@@ -744,13 +868,271 @@ GET /api/getNameFromTemplate
 
 > 返回示例
 
-> 200 Response
+> 成功
 
 ```json
 {
   "data": {
     "code": "OK",
-    "message": "string"
+    "message": "获取名称成功。",
+    "name": "Three-Body 2023 2160p WEB-DL HEVC 10bit HDR10 60FPS DDP 5.1-AGSVWEB"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» name|string|true|none|标准名称|通过模板获取的标准名称|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
+|code|GENERAL_ERROR|
+
+## POST 视频文件重命名
+
+POST /api/renameFile
+
+用于给单个视频文件重命名。
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|filePath|query|string| 是 |旧的文件路径|
+|newFileName|query|string| 是 |新的文件名称，不包含路径，无后缀名|
+
+> 返回示例
+
+> 成功
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "重命名文件成功。",
+    "newFilePath": "D:/video/1.mp4"
+  },
+  "success": true
+}
+```
+
+```json
+{
+  "data": {
+    "code": "MISSING_REQUIRED_PARAMETER",
+    "message": "缺少必要信息。",
+    "newFilePath": ""
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» newFilePath|string|true|none|新文件路径|新的文件路径|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
+|code|GENERAL_ERROR|
+
+## POST 文件塞入文件夹
+
+POST /api/moveFileToFolder
+
+用于将视频文件塞入文件夹，传入一个视频文件路径和一个文件夹名称，将自动把文件塞入文件夹。
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|filePath|query|string| 否 |文件路径|
+|folderName|query|string| 否 |文件夹名称|
+
+> 返回示例
+
+> 成功
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "重命名文件成功。",
+    "newFilePath": "D:/video/视频/1.mp4"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» newFilePath|string|true|none|新文件名|塞进文件夹后的文件路径|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
+|code|GENERAL_ERROR|
+
+## GET 从JSON文件读取配置
+
+GET /api/readConfigurationDataFromJson
+
+用于从playlet-source.json source.json team.json读取配置，返回的值用'\n'分割
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|configurationName|query|string| 是 |想要读取的json配置文件名称，不需要加路径和后缀|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|configurationName|playlet-source|
+|configurationName|source|
+|configurationName|team|
+
+> 返回示例
+
+> 成功
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "configurationData": "WEB-DL\nRemux\nBlu-ray\nUHD Blu-ray\nBlu-ray Remux\nUHD Blu-ray Remux\nHDTV\nDVD\n",
+    "message": "获取数据成功。"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» configurationData|string|true|none|读取到的配置数据|用于返回读取的配置数据，用'\n'分割|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|code|OK|
+|code|FILE_PATH_ERROR|
+|code|VALUE_RANGE_ERROR|
+|code|VALUE_RELATIONSHIP_ERROR|
+|code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
+|code|GENERAL_ERROR|
+
+## POST 更新JSON文件中的配置
+
+POST /api/updateConfigurationDataInJson
+
+用于将配置写入playlet-source.json source.json team.json文件，用'\n'分割
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|configurationName|query|string| 是 |想要读取的json配置文件名称，不需要加路径和后缀|
+|configurationData|query|string| 是 |想要写入的数据|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|configurationName|playlet-source|
+|configurationName|source|
+|configurationName|team|
+
+> 返回示例
+
+> 成功
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "更新数据成功。"
   },
   "success": true
 }
@@ -773,6 +1155,89 @@ GET /api/getNameFromTemplate
 |»» message|string|true|none|提示信息|用于返回提示信息|
 |» success|boolean|true|none|是否成功|True代表成功，False代表失败|
 
+## GET 读取设置数据
+
+GET /api/getSettings
+
+从static/settings.json读取数据
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|settingsName|query|string| 是 |设置项目名称|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|settingsName|screenshot_storage_path|
+|settingsName|torrent_storage_path|
+|settingsName|pt_gen_api_url|
+|settingsName|picture_bed_api_url|
+|settingsName|picture_bed_api_token|
+|settingsName|screenshot_number|
+|settingsName|screenshot_threshold|
+|settingsName|screenshot_start_percentage|
+|settingsName|screenshot_end_percentage|
+|settingsName|do_get_thumbnail|
+|settingsName|thumbnail_rows|
+|settingsName|thumbnail_cols|
+|settingsName|thumbnail_delay|
+|settingsName|auto_upload_screenshot|
+|settingsName|paste_screenshot_url|
+|settingsName|delete_screenshot|
+|settingsName|media_info_suffix|
+|settingsName|make_dir|
+|settingsName|rename_file|
+|settingsName|second_confirm_file_name|
+|settingsName|enable_api|
+|settingsName|api_port|
+|settingsName|main_title_movie|
+|settingsName|second_title_movie|
+|settingsName|file_name_movie|
+|settingsName|main_title_tv|
+|settingsName|second_title_tv|
+|settingsName|file_name_tv|
+|settingsName|main_title_playlet|
+|settingsName|second_title_playlet|
+|settingsName|file_name_playlet|
+|settingsName|auto_feed_link|
+|settingsName|open_auto_feed_link|
+
+> 返回示例
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "code": "OK",
+    "message": "string",
+    "settingsData": "string"
+  },
+  "success": true
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» code|string|true|none|状态码|提示程序运行状态|
+|»» message|string|true|none|提示信息|用于返回提示信息|
+|»» settingsData|string|true|none|设置数据|获取到的设置数据，注意对于bool类型数据，""代表Flase，"True"代表True|
+|» success|boolean|true|none|是否成功|True代表成功，False代表失败|
+
 #### 枚举值
 
 |属性|值|
@@ -782,6 +1247,7 @@ GET /api/getNameFromTemplate
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
 
 # 数据模型
@@ -844,4 +1310,6 @@ GET /api/getNameFromTemplate
 |code|VALUE_RANGE_ERROR|
 |code|VALUE_RELATIONSHIP_ERROR|
 |code|MISSING_REQUIRED_PARAMETER|
+|code|PARAMETER_RANGE_ERROR|
 |code|GENERAL_ERROR|
+
