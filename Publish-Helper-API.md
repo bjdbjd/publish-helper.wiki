@@ -15,7 +15,7 @@ search: true
 code_clipboard: true
 highlight_theme: darkula
 headingLevel: 2
-generator: "@tarslib/widdershins v4.0.22"
+generator: "@tarslib/widdershins v4.0.23"
 
 ---
 
@@ -87,6 +87,7 @@ POST /api/uploadPicture
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取总集数信息
@@ -144,6 +145,7 @@ GET /api/getTotalEpisode
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## POST 剧集批量重命名
@@ -202,6 +204,7 @@ POST /api/renameEpisode
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取MediaInfo
@@ -260,6 +263,7 @@ GET /api/getMediaInfo
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取截图
@@ -341,6 +345,7 @@ GET /api/getScreenshot
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 状态码 **400**
@@ -365,6 +370,7 @@ GET /api/getScreenshot
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取缩略图
@@ -428,6 +434,7 @@ GET /api/getThumbnail
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取视频关键参数
@@ -498,6 +505,7 @@ GET /api/getVideoInfo
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取PT-Gen简介
@@ -555,6 +563,7 @@ GET /api/getPtGenDescription
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取PT-Gen关键参数
@@ -621,6 +630,7 @@ GET /api/getPtGenInfo
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## POST 制作种子
@@ -768,6 +778,7 @@ GET /api/getNameFromTemplate
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## POST 视频文件重命名
@@ -825,6 +836,7 @@ POST /api/renameFile
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## POST 文件塞入文件夹
@@ -882,6 +894,7 @@ POST /api/moveFileToFolder
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 读取JSON文件中的配置
@@ -946,6 +959,7 @@ GET /api/readConfigurationDataFromJson
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## POST 更新JSON文件中的配置
@@ -1008,6 +1022,7 @@ POST /api/updateConfigurationDataInJson
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 读取设置数据
@@ -1102,6 +1117,7 @@ GET /api/getSettings
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## POST 更新设置数据
@@ -1194,6 +1210,7 @@ POST /api/updateSettings
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
 ## GET 获取短剧简介标准格式
@@ -1255,7 +1272,30 @@ GET /api/getPlayletDescription
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
+
+## GET 获取本地文件
+
+GET /api/getFile
+
+用于获取本地文件（种子/图片）（为了安全起见，读取文件仅限'temp'目录下）
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|filePath|query|string| 否 |文件路径|
+
+> 返回示例
+
+> 200 Response
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|string|
 
 # 数据模型
 
@@ -1319,5 +1359,6 @@ GET /api/getPlayletDescription
 |statusCode|MISSING_REQUIRED_PARAMETER|
 |statusCode|PARAMETER_RANGE_ERROR|
 |statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
