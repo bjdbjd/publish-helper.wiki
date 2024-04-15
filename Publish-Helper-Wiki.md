@@ -155,9 +155,9 @@ PS：熟练后可以尝试**一键启动**。
 # Q&A
 
 ## 我想修改默认的小组选项，从而适配我的站点
-用记事本打开`static/team.json`，按照格式修改成你想要的内容，**资源来源**、**短剧类型**同理，均可自定义。
+用记事本打开`static/combo-box-data.json`，按照格式修改成你想要的内容，**资源来源**、**短剧类型**同理，均可自定义。
 
-![JX798gf.png](https://iili.io/JX798gf.png)
+![JvQQgAG.png](https://iili.io/JvQQgAG.png)
 
     {
         "team": [
@@ -199,7 +199,18 @@ PS：熟练后可以尝试**一键启动**。
 ![JX7oEZJ.png](https://iili.io/JX7oEZJ.png)
 
         "24.000 FPS": "",
-        "不想识别的信息": "",
+        "不想识别的信息": "",  
+
+## 我想使用我自己搭建的[【兰空图床(Lsky Pro)】](https://github.com/lsky-org/lsky-pro)架构的公共图床
+用记事本打开`static/picture-bed-data.json`，按照以下格式填写代码。
+
+![JvQbJV4.png](https://iili.io/JvQbJV4.png)
+
+        "lsky-pro": [
+                "https://your.picture.bed/api/v1/upload",	
+                "https://example1.picture.bed/api/v1/upload",
+                "https://example2.picture.bed/api/v1/upload"
+        ],
 
 # 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以在遵守**GPL-3.0开源协议**的前提下使用此软件或二次开发用于任何**非盈利性**目的。
