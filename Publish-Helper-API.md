@@ -897,9 +897,9 @@ POST /api/moveFileToFolder
 |statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
-## GET 读取JSON文件中的配置
+## GET 读取combo-box-data.json文件中的配置
 
-GET /api/readConfigurationDataFromJson
+GET /api/getComboBoxData
 
 用于从playlet-source.json source.json team.json读取配置，返回的值用'\n'分割
 
@@ -962,9 +962,9 @@ GET /api/readConfigurationDataFromJson
 |statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
-## POST 更新JSON文件中的配置
+## POST 更新combo-box-data.json文件中的配置
 
-POST /api/updateConfigurationDataInJson
+POST /api/updateComboBoxData
 
 用于将配置写入playlet-source.json source.json team.json文件，用'\n'分割
 
