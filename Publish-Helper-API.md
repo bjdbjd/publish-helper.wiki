@@ -714,6 +714,7 @@ GET /api/getNameFromTemplate
 |frameRate|query|string| 否 |视频帧数信息|
 |audioCodec|query|string| 否 |音频编码|
 |channels|query|string| 否 |声道数|
+|audioNum|query|string| 否 |音轨数（默认单位Audio)|
 |team|query|string| 否 |制作组|
 |otherTitles|query|string| 否 |其他标题（用' / '分隔）|
 |seasonNumber|query|string| 否 |季数（纯数字，不补0，不带E）（仅剧集需要填写）|
