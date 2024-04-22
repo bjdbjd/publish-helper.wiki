@@ -16,6 +16,6 @@ Welcome to the publish-helper wiki!
 12. 结合auto_feed脚本实现一键上传内容（新）
 13. 短剧一键生成简介（新）
 
-## [Publish Helper API](https://github.com/publish-helper/publish-helper-gui/wiki/Publish-Helper-API)
+## [Publish Helper API](https://github.com/publish-helper/publish-helper/wiki/Publish-Helper-API)
 
-## [Publish Helper Wiki](https://github.com/publish-helper/publish-helper-gui/wiki/Publish-Helper-Wiki)
+## [Publish Helper Wiki](https://github.com/publish-helper/publish-helper/wiki/Publish-Helper-Wiki)
