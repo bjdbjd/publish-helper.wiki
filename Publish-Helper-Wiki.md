@@ -48,11 +48,11 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 ## 1. 下载软件
 
-打开本仓库[Releases](https://github.com/publish-helper/publish-helper-gui/releases)，下载最新的zip文件。
+打开本仓库[Releases](https://github.com/publish-helper/publish-helper/releases)，下载最新的zip文件。
 
 ![JXRD1ta.png](https://iili.io/JXRD1ta.png)
 
-如果中国大陆GitHub下载缓慢，可访问Gitee仓库[Releases](https://gitee.com/publish-helper/publish-helper-gui/releases)，内容会同步更新。
+如果中国大陆GitHub下载缓慢，可访问Gitee仓库[Releases](https://gitee.com/publish-helper/publish-helper/releases)，内容会同步更新。
 
 ## 2. 解压软件
 
@@ -216,4 +216,4 @@ PS：熟练后可以尝试**一键启动**。
 
 # 结语
 本软件**永久免费开源**，作为一个自动处理视频资源的解决办法，任何组织和个人可以在遵守**GPL-3.0开源协议**的前提下使用此软件或二次开发用于任何**非盈利性**目的。
-软件在[Releases](https://github.com/publish-helper/publish-helper-gui/releases)中自行下载，**如果帮助到您请帮忙在[GitHub仓库](https://github.com/publish-helper/publish-helper-gui/)点个Star**，非常感谢！
+软件在[Releases](https://github.com/publish-helper/publish-helper/releases)中自行下载，**如果帮助到您请帮忙在[GitHub仓库](https://github.com/publish-helper/publish-helper/)点个Star**，非常感谢！
