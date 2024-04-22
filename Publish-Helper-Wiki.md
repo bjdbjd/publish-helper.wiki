@@ -31,7 +31,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 在v1.3.0版本适配了基于auto feed脚本的将信息**一键上传**功能，在这里感谢脚本作者明日大佬和脚本维护者N佬！
 
-在v1.4.0版本新增了RESTful风格的API接口功能，可以方便其他软件直接调用，详见[【API文档】](https://APIfox.com/APIdoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1)。
+在v1.4.0版本新增了RESTful风格的API接口功能，可以方便其他软件直接调用，详见[【API文档】](https://apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1)。
 
 ## 软件界面预览图
 
