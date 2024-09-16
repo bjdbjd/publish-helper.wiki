@@ -2,7 +2,7 @@ Welcome to the publish-helper wiki!
 
 ## 🎈项目特点
 
-1. 自动获取Pt-Gen简介信息（需要Pt-Gen Api）
+1. 自动获取PT-Gen简介信息（需要PT-Gen API）
 2. 自动获取MediaInfo信息
 3. 自动截图
 4. 自动获取缩略图
@@ -16,6 +16,8 @@ Welcome to the publish-helper wiki!
 12. 结合auto_feed脚本实现一键上传内容（新）
 13. 短剧一键生成简介（新）
 
-## [Publish Helper API](https://github.com/publish-helper/publish-helper/wiki/Publish-Helper-API)
+![JXRij8g.png](https://iili.io/JXRij8g.png)
 
-## [Publish Helper Wiki](https://github.com/publish-helper/publish-helper/wiki/Publish-Helper-Wiki)
+## GUI使用文档：[Publish Helper Wiki](https://github.com/publish-helper/publish-helper/wiki/Publish-Helper-Wiki)
+
+## API使用文档：[Publish Helper API](https://github.com/publish-helper/publish-helper/wiki/Publish-Helper-API)
