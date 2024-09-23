@@ -45,8 +45,6 @@ POST /api/uploadPicture
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -62,7 +60,7 @@ POST /api/uploadPicture
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -105,8 +103,6 @@ GET /api/getTotalEpisode
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -121,7 +117,7 @@ GET /api/getTotalEpisode
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -164,8 +160,6 @@ POST /api/renameEpisode
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -180,7 +174,7 @@ POST /api/renameEpisode
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -221,8 +215,6 @@ GET /api/getMediaInfo
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -238,7 +230,7 @@ GET /api/getMediaInfo
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -286,8 +278,6 @@ GET /api/getScreenshot
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -299,8 +289,6 @@ GET /api/getScreenshot
   "statusCode": "OK"
 }
 ```
-
-> 请求有误
 
 ```json
 {
@@ -318,8 +306,8 @@ GET /api/getScreenshot
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
-|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|请求有误|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -392,8 +380,6 @@ GET /api/getThumbnail
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -409,7 +395,7 @@ GET /api/getThumbnail
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -451,8 +437,6 @@ GET /api/getVideoInfo
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -474,7 +458,7 @@ GET /api/getVideoInfo
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -523,8 +507,6 @@ GET /api/getPtGenDescription
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -539,7 +521,7 @@ GET /api/getPtGenDescription
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -580,8 +562,6 @@ GET /api/getPtGenInfo
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -601,7 +581,7 @@ GET /api/getPtGenInfo
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -648,8 +628,6 @@ POST /api/makeTorrent
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -664,7 +642,7 @@ POST /api/makeTorrent
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -739,8 +717,6 @@ GET /api/getNameFromTemplate
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -755,7 +731,7 @@ GET /api/getNameFromTemplate
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -797,8 +773,6 @@ POST /api/renameFile
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -813,7 +787,7 @@ POST /api/renameFile
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -855,8 +829,6 @@ POST /api/moveFileToFolder
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -871,7 +843,7 @@ POST /api/moveFileToFolder
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -920,8 +892,6 @@ GET /api/getComboBoxData
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -936,7 +906,7 @@ GET /api/getComboBoxData
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -986,8 +956,6 @@ POST /api/updateComboBoxData
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {},
@@ -1000,7 +968,7 @@ POST /api/updateComboBoxData
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -1078,8 +1046,6 @@ GET /api/getSettings
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -1094,7 +1060,7 @@ GET /api/getSettings
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -1174,8 +1140,6 @@ POST /api/updateSettings
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {},
@@ -1188,7 +1152,7 @@ POST /api/updateSettings
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -1233,8 +1197,6 @@ GET /api/getPlayletDescription
 
 > 返回示例
 
-> 成功
-
 ```json
 {
   "data": {
@@ -1249,7 +1211,7 @@ GET /api/getPlayletDescription
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
 
 ### 返回数据结构
 
@@ -1296,36 +1258,64 @@ GET /api/getFile
 
 |状态码|状态码含义|说明|数据模型|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|string|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|string|
 
-# 数据模型
+## POST 制作硬链接
 
-<h2 id="tocS_response">response</h2>
+POST /api/createHardLink
 
-<a id="schemaresponse"></a>
-<a id="schema_response"></a>
-<a id="tocSresponse"></a>
-<a id="tocsresponse"></a>
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|path|query|string| 否 |文件/文件夹路径|
+
+> 返回示例
+
+> 200 Response
 
 ```json
 {
+  "message": "string",
+  "statusCode": "OK",
   "data": {
-    "code": "string",
-    "message": "string"
-  },
-  "success": true
+    "hardLinkPath": "string"
+  }
 }
-
 ```
 
-### 属性
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+
+### 返回数据结构
+
+状态码 **200**
 
 |名称|类型|必选|约束|中文名|说明|
 |---|---|---|---|---|---|
-|data|object|true|none|数据|包含返回数据|
-|» code|string|true|none|状态码|提示程序运行状态|
 |» message|string|true|none|提示信息|用于返回提示信息|
-|success|boolean|true|none|是否成功|true代表请求成功|
+|» statusCode|string|true|none|状态码|提示程序运行状态|
+|» data|object|true|none||none|
+|»» hardLinkPath|string|true|none|硬链接路径|返回硬链接路径|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|statusCode|OK|
+|statusCode|FILE_PATH_ERROR|
+|statusCode|VALUE_RANGE_ERROR|
+|statusCode|VALUE_RELATIONSHIP_ERROR|
+|statusCode|MISSING_REQUIRED_PARAMETER|
+|statusCode|PARAMETER_RANGE_ERROR|
+|statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
+|statusCode|GENERAL_ERROR|
+
+# 数据模型
 
 <h2 id="tocS_状态码和提示信息">状态码和提示信息</h2>
 
