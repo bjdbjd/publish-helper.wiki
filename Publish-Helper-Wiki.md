@@ -1,5 +1,4 @@
 # 前言
-
 **Publish Helper**是一个基于Python 3.10和PyQt6开发的具有图形化界面的处理视频资源软件，并可以实现**一键发布**到资源共享站点。本软件界面清晰简洁，操作逻辑明了，即便是新手也可以轻松使用。
 
 目前的一些简单的功能有：
@@ -17,6 +16,7 @@
 11. 自定义重命名规则（新）
 12. 结合auto_feed脚本实现一键上传内容（新）
 13. 短剧一键生成简介（新）
+14. 重命名时制作硬链接（新）
 
 以上的所有功能均可以**独立运行**，各位可以根据需要选择使用不同的功能，点击对应功能下方的按钮即可，也可以**一键启动**所有功能。此软件的用途不局限于发布原创资源，如果您转载资源时遇到了**图片失效**、**简介不规范**、**缺少MediaInfo**，或者已下载的资源**命名不规范**导致**无法刮削**，均可以使用此软件的独立功能帮助您。
 
@@ -34,7 +34,6 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 在v1.4.0版本新增了RESTful风格的API接口功能，可以方便其他软件直接调用，详见[【API文档】](https://apifox.com/apidoc/shared-6d670fb1-eb1f-4431-afdb-29b19fe1ffe1)。
 
 ## 软件界面预览图
-
 ### 电影
 ![JXRij8g.png](https://iili.io/JXRij8g.png)
 
@@ -45,9 +44,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 ![JXRiDV2.png](https://iili.io/JXRiDV2.png)
 
 # 软件的安装
-
 ## 1. 下载软件
-
 打开本仓库[Releases](https://github.com/publish-helper/publish-helper/releases)，下载最新的zip文件。
 
 ![JXRD1ta.png](https://iili.io/JXRD1ta.png)
@@ -55,19 +52,16 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 如果中国大陆GitHub下载缓慢，可访问Gitee仓库[Releases](https://gitee.com/publish-helper/publish-helper/releases)，内容会同步更新。
 
 ## 2. 解压软件
-
 解压下载后的zip压缩包，获取解压后的文件夹，并且储存到你想要存的地方。
 ![JXRmE4R.png](https://iili.io/JXRmE4R.png)
 
 ## 3. 运行软件
-
 打开解压后的Publish Helper文件夹，双击运行**Publish Helper.exe**应用程序，耐心等待软件启动。
 ![JXRmPje.png](https://iili.io/JXRmPje.png)
 
 至此，软件安装已完成，如果后期需要移动软件位置，请将文件夹整个移动，不要仅移动exe文件。
 
 # 使用软件
-
 **使用软件前请先看设置！！！**
 
 ## 设置
@@ -80,7 +74,7 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 
 1. PT Gen地址：PT Gen是一个开源的API接口方案，对其发送资源的豆瓣链接或者IMDb链接即可获取一定格式的资源简介信息，本软件通过此接口获取资源信息。有很多公共开放的PT Gen接口，例如
 `https://ptgen.lgto.workers.dev` `https://ptgen.caosen.com`等，也可以自行搭建，GitHub上就有相关的开源项目，各位可以根据自己的网络情况自行选择。
-2. 图床API地址：用于自动上传图片功能，目前支持的免费公共图床：[【freeimage】](https://freeimage.host/) [【imgbb】](https://imgbb.com/)，支持的公共图床架构：[【兰空图床(Lsky Pro)】](https://github.com/lsky-org/lsky-pro)。后续将支持更多图床，注意图床的API地址需要到图床官网注册后从API页面获取，**官网地址不是API地址**！（如果不需要自动上传图床功能可以不填）
+2. 图床API地址：用于自动上传图片功能，目前支持的免费公共图床：[【freeimage】](https://freeimage.host/) [【imgbb】](https://imgbb.com/) [【imagehub】](https://www.imagehub.cc/) [【pixhost】](https://pixhost.to/)，目前支持的商业公共图床：[【薄荷图床(bohe)】](https://zixiaoyun.com/)，目前支持的开源图床架构：[【兰空图床(lsky-pro)】](https://github.com/lsky-org/lsky-pro) [【chevereto】](https://github.com/rodber/chevereto-free)，图床的API地址和令牌请去图床主页获取，其他图床如需要单独适配请提Issues，前提是图床支持API上传！注意图床的API地址需要到图床官网注册后从API页面获取，**官网地址不是API地址**！（如果不需要自动上传图床功能可以不填）
 3. 图床API令牌：用于自动上传图片功能，同理，从图床官网免费获取。（如果不需要自动上传图床功能可以不填）
 4. 截图储存地址：用于储存截图功能和获取缩略图功能所产生图片的位置，可以自行选择。
 5. 种子储存地址：用于储存制作种子的位置，可以自行选择。
@@ -119,7 +113,6 @@ v1.1.x的Publish Helper还是一个bug满天飞的非常不成熟的辣鸡项目
 选择下方的**自动打开链接**后，在点击获取auto feed链接后会自动通过默认浏览器打开链接，真正意义上的实现一键上传，注意您的默认浏览器需要安装auto feed。
 
 ## 发布
-
 ### 电影
 以电影《狗神》为例
 1. 从[豆瓣电影](https://movie.douban.com/)获取影片的豆瓣链接。
@@ -155,7 +148,6 @@ PS：熟练后可以尝试**一键启动**。
 ![JXM6lPn.png](https://iili.io/JXM6lPn.png)
 
 # Q&A
-
 ## 我想修改默认的小组选项，从而适配我的站点
 用记事本打开`static/combo-box-data.json`，按照格式修改成你想要的内容，**资源来源**、**短剧类型**同理，均可自定义。
 
