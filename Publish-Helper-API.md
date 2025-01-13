@@ -263,6 +263,7 @@ GET /api/getMediaInfo
 GET /api/getScreenshot
 
 用于对视频进行截图，返回图片存储在本地的地址。
+此接口仅有权访问media目录下的文件。
 
 ### 请求参数
 
@@ -317,7 +318,7 @@ GET /api/getScreenshot
 |---|---|---|---|---|---|
 |» data|object|true|none|数据|包含返回数据|
 |»» screenshotNumber|string|true|none|图片数量|实际获得的截图数量|
-|»» screenshotPath|string|true|none|图片路径|实际获得的截图的路径，每个图片后加'\n'|
+|»» screenshotPath|[string]|true|none|图片路径|实际获得的截图的路径|
 |»» videoPath|string|true|none|视频路径|实际截图的视频路径|
 |» message|string|true|none|提示信息|用于返回提示信息|
 |» statusCode|string|true|none|状态码|提示程序运行状态|
@@ -366,6 +367,7 @@ GET /api/getScreenshot
 GET /api/getThumbnail
 
 用于对视频进行生成缩略图，返回图片存储在本地的地址。
+此接口仅有权访问media目录下的文件。
 
 ### 请求参数
 
@@ -758,7 +760,7 @@ GET /api/getNameFromTemplate
 |statusCode|UNAUTHORIZED_ACCESS_ERROR|
 |statusCode|GENERAL_ERROR|
 
-## POST 视频文件重命名
+## POST 重命名视频文件
 
 POST /api/renameFile
 
@@ -768,7 +770,7 @@ POST /api/renameFile
 
 |名称|位置|类型|必选|说明|
 |---|---|---|---|---|
-|filePath|query|string| 是 |旧的文件路径|
+|path|query|string| 是 |旧的文件路径|
 |newFileName|query|string| 是 |新的文件名称（不包含路径，无后缀名）|
 
 > 返回示例
@@ -1300,6 +1302,161 @@ POST /api/createHardLink
 |» statusCode|string|true|none|状态码|提示程序运行状态|
 |» data|object|true|none||none|
 |»» hardLinkPath|string|true|none|硬链接路径|返回硬链接路径|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|statusCode|OK|
+|statusCode|FILE_PATH_ERROR|
+|statusCode|VALUE_RANGE_ERROR|
+|statusCode|VALUE_RELATIONSHIP_ERROR|
+|statusCode|MISSING_REQUIRED_PARAMETER|
+|statusCode|PARAMETER_RANGE_ERROR|
+|statusCode|BACKEND_PROCESSING_ERROR|
+|statusCode|UNAUTHORIZED_ACCESS_ERROR|
+|statusCode|GENERAL_ERROR|
+
+## GET 全自动处理视频
+
+GET /api/autoHandleVideo
+
+自动处理视频资源
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|resourceUrl|query|string| 是 |资源豆瓣链接|
+|path|query|string| 是 |资源路径，为保证安全，资源必须位于"\media"目录下才可访问和处理|
+|source|query|string| 是 |资源来源|
+|team|query|string| 是 |小组|
+|category|query|string| 是 |资源类型，影片或者剧集|
+|season|query|string| 否 |剧集的季数，资源类型为Movie时无需填写，不填默认为1|
+|episodesStartNumber|query|string| 否 |剧集开始的集数，资源类型为Movie时无需填写，不填默认为1|
+
+#### 枚举值
+
+|属性|值|
+|---|---|
+|category|Movie|
+|category|TV|
+
+> 返回示例
+
+```json
+{
+  "data": {
+    "area": "欧美",
+    "audioCodec": "AAC",
+    "audioNum": "",
+    "bitDepth": "",
+    "category": "电影",
+    "channels": "2.0",
+    "description": "[img]https://img2.doubanio.com/view/photo/l_ratio_poster/public/p2901077639.jpg[/img]\n\n◎译　　名　奈德/尼亚德/泳不放弃(台)\n◎片　　名　Nyad\n◎年　　代　2023\n◎产　　地　美国\n◎类　　别　剧情 / 传记 / 运动\n◎语　　言　英语,西班牙语\n◎上映日期　2023-09-01(特柳赖德电影节) / 2023-10-20(美国) / 2023-11-03(美国网络)\n◎IMDb评分  7.1/10 from 41770 users\n◎IMDb链接  https://www.imdb.com/title/tt5302918/\n◎豆瓣评分　8.5/10 from 20926 users\n◎豆瓣链接　https://movie.douban.com/subject/35385225/\n◎片　　长　121分钟\n◎导　　演　伊丽莎白·柴·瓦沙瑞莉 Elizabeth Chai Vasarhelyi / 金国威 Jimmy Chin\n◎编　　剧　朱莉娅·考克斯 Julia Cox / 戴安娜·奈德 Diana Nyad\n◎主　　演　安妮特·贝宁 Annette Bening\n　　　　  　朱迪·福斯特 Jodie Foster\n　　　　  　安妮·玛丽·肯普夫 Anne Marie Kempf\n　　　　  　卡罗琳·麦柯米克 Carolyn McCormick\n　　　　  　马克思·迪亚兹 Marcos Diaz\n　　　　  　贝拉·达灵 Belle Darling\n　　　　  　珀尔·达灵 Pearl Darling\n　　　　  　约翰尼·索罗 Johnny Solo\n　　　　  　安娜·哈里特·皮特曼 Anna Harriette Pittman\n　　　　  　埃里克·米勒 Eric Miller\n　　　　  　汉勒·罗德里格兹 Hanler Rodriguez\n　　　　  　哈拉卡·伊莲娜 Harraka Eliana\n　　　　  　玛塞拉·阿库娜·贝兹 Marcella Acuña Báez\n　　　　  　索菲娅·赫尔南德兹 Sophia Hernandez\n　　　　  　凯瑟琳·克洛斯特曼 Katherine Klosterman\n　　　　  　杜桑·梅里奥内 Toussaint Merionne\n　　　　  　特索拉·洛根 Tisola Logan\n　　　　  　奥法·萨里玛塔 Orpha Salimata\n　　　　  　艾瑞卡·赵 Erica Cho\n　　　　  　玛丽娜·瓦萨雷里-钦 Marina Vasarhelyi-Chin\n　　　　  　詹姆斯·瓦萨雷里-钦 James Vasarhelyi-Chin\n　　　　  　卢克·科斯格罗夫 Luke Cosgrove\n　　　　  　纳迪亚·洛伦茨 Nadia Lorencz\n　　　　  　瑞斯·伊凡斯 Rhys Ifans\n　　　　  　马库斯·杨 Marcus Young\n　　　　  　卡莉·罗森博格 Karly Rothenberg\n　　　　  　伊桑·琼斯·罗梅罗 Ethan Jones Romero\n　　　　  　格蕾丝·苏伯维 Grace Subervi\n　　　　  　斯蒂芬·史奈泽 Stephen Schnetzer\n　　　　  　伊丽莎白·查欣 Elizabeth Chahin\n　　　　  　加兰·斯科特 Garland Scott\n　　　　  　洁娜·易 Jeena Yi\n　　　　  　伊万·欧里加 Iván Oleaga\n　　　　  　何塞·莫塔·普雷斯托 Jose Mota Prestol\n　　　　  　梅丽莎·R·斯塔布斯 Melissa R. Stubbs\n　　　　  　萨曼莎·戈登 Samantha Gordon\n　　　　  　毛里西奥·阿德里安 Mauricio Adrian\n　　　　  　利洛·格伦瓦尔德 Lilo Grunwald\n　　　　  　克利尔可·吉尤利亚 Clearco Giuria\n　　　　  　贾斯廷·卡班汀 Justin Cabanting\n\n◎简　　介\n\n　　《泳不放弃》是一个关于坚韧、友谊和人类精神胜利的非凡真实故事，讲述了世界级运动员黛安娜·尼亚德精彩的人生故事。30年前，黛安娜（四次获得奥斯卡金像奖提名的安妮特·贝宁饰）放弃长距离游泳，转而成为一名杰出的体育记者。在 60 岁时，她开始痴迷于完成一项她一直未能完成的史诗般的游程：从古巴到佛罗里达，全程 110 英里，人称游泳界的“珠穆朗玛峰”。黛安娜决心成为第一个在没有防鲨笼的情况下完成这段游程的人，她与老友兼教练邦尼·斯托尔（两届奥斯卡金像奖得主朱迪·福斯特饰）以及一支敬业的帆船队一起踏上了一段激动人心的四年之旅。\n　　这部鼓舞人心的电影是奥斯卡金像奖获奖纪录片制片人伊丽莎白·柴·瓦沙瑞莉和金国威（《徒手攀岩》、《泰国洞穴救援》）的导演处女作。《泳不放弃》由安德鲁·拉泽尔 (p.g.a.) 和特迪·施瓦斯曼 (p.g.a.) 制作，朱莉娅·考克斯担任编剧，改编自黛安娜·尼亚德的回忆录《Find a Way》一书。\n\n◎获奖情况\n\n　　第96届奥斯卡金像奖  (2024)\n　　最佳女主角(提名) 安妮特·贝宁\n　　最佳女配角(提名) 朱迪·福斯特\n　　\n　　第81届金球奖  (2024)\n　　电影类剧情片最佳女主角(提名) 安妮特·贝宁\n　　电影类最佳女配角(提名) 朱迪·福斯特\n　　\n　　第30届美国演员工会奖  (2024)\n　　电影奖最佳女主角(提名) 安妮特·贝宁\n　　电影奖最佳女配角(提名) 朱迪·福斯特\n　　\n　　第29届美国评论家选择电影奖  (2024)\n　　最佳女配角(提名) 朱迪·福斯特\n\n[img]https://iili.io/2rdrS99.png[/img]\n[img]https://iili.io/2gPQPm7.png[/img]",
+    "doubanUrl": "https://movie.douban.com/subject/35385225/",
+    "fileName": "奈德.Nyad.2023.1080p.WEB-DL.AVC.AAC.2.0-AGSVWEB",
+    "frameRate": "",
+    "hdrFormat": "",
+    "imdbUrl": "https://www.imdb.com/title/tt5302918/",
+    "mainTitle": "Nyad 2023 1080p WEB-DL AVC AAC 2.0-AGSVWEB",
+    "mediaInfo": "General\nComplete name                       : 奈德.Nyad.2023.1080p.WEB-DL.AVC.AAC.2.0-AGSVWEB.mp4\nFormat                              : MPEG-4\nFormat profile                      : Base Media\nCodec ID                            : isom (isom/iso2/avc1/mp41)\nFile size                           : 84.7 MiB\nDuration                            : 11 min 58 s\nOverall bit rate                    : 989 kb/s\nFrame rate                          : 30.000 FPS\nDescription                         : Packed by Bilibili XCoder v2.0.2\nWriting application                 : Lavf59.27.100\n\nVideo\nID                                  : 1\nFormat                              : AVC\nFormat/Info                         : Advanced Video Codec\nFormat profile                      : High@L5\nFormat settings                     : CABAC / 7 Ref Frames\nFormat settings, CABAC              : Yes\nFormat settings, Reference frames   : 7 frames\nCodec ID                            : avc1\nCodec ID / Info                     : Advanced Video Coding\nDuration                            : 11 min 58 s\nBit rate                            : 816 kb/s\nWidth                               : 1 920 pixels\nHeight                              : 1 080 pixels\nDisplay aspect ratio                : 16:9\nFrame rate mode                     : Variable\nFrame rate                          : 30.000 FPS\nMinimum frame rate                  : 29.412 FPS\nMaximum frame rate                  : 30.303 FPS\nColor space                         : YUV\nChroma subsampling                  : 4:2:0\nBit depth                           : 8 bits\nScan type                           : Progressive\nBits/(Pixel*Frame)                  : 0.013\nStream size                         : 69.9 MiB (82%)\nColor range                         : Limited\nColor primaries                     : BT.709\nTransfer characteristics            : BT.709\nMatrix coefficients                 : BT.709\nCodec configuration box             : avcC\n\nAudio #1\nID                                  : 2\nFormat                              : AAC LC\nFormat/Info                         : Advanced Audio Codec Low Complexity\nCodec ID                            : mp4a-40-2\nDuration                            : 11 min 58 s\nBit rate mode                       : Constant\nBit rate                            : 163 kb/s\nChannel(s)                          : 2 channels\nChannel layout                      : L R\nSampling rate                       : 48.0 kHz\nFrame rate                          : 46.875 FPS (1024 SPF)\nCompression mode                    : Lossy\nStream size                         : 14.0 MiB (16%)\nDefault                             : Yes\nAlternate group                     : 1\n\nCreated by Publish Helper",
+    "medium": "WEB-DL",
+    "secondTitle": "奈德 / 尼亚德 / 泳不放弃(台) | 类型：剧情 / 传记 / 运动 | 演员：安妮特·贝宁 / 朱迪·福斯特 / 安妮·玛丽·肯普夫 / 卡罗琳·麦柯米克 / 马克思·迪亚兹",
+    "source": "WEB-DL",
+    "tags": [
+      "官方",
+      "冰种"
+    ],
+    "team": "AGSVWEB",
+    "torrentFileUrl": "http://127.0.0.1:5372/api/getFile?filePath=temp/torrent/奈德.Nyad.2023.1080p.WEB-DL.AVC.AAC.2.0-AGSVWEB.torrent",
+    "videoCodec": "H264",
+    "videoFormat": "1080p"
+  },
+  "message": "获取成功。",
+  "statusCode": "OK"
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» data|object|true|none|数据|包含返回数据|
+|»» area|string|true|none|地区|none|
+|»» audioCodec|string|true|none|音频编码|可在static/abbreviation.json自定义|
+|»» audioNum|string|false|none|音轨数|数量在2及以上则显示|
+|»» bitDepth|string|false|none|色深|none|
+|»» category|string|true|none|类型|none|
+|»» channels|string|true|none|声道数|可在static/abbreviation.json自定义|
+|»» description|string|true|none|简介|none|
+|»» doubanUrl|string|true|none|豆瓣链接|none|
+|»» fileName|string|true|none|文件名|none|
+|»» frameRate|string|false|none|帧率|可在static/abbreviation.json自定义，默认48FPS及以上则显示|
+|»» hdrFormat|string|false|none|HDR格式|有HDR参数则显示|
+|»» imdbUrl|string|false|none|IMDb链接|none|
+|»» mainTitle|string|true|none|主标题|none|
+|»» mediaInfo|string|true|none|MI|none|
+|»» medium|string|true|none|媒介|none|
+|»» secondTitle|string|true|none|副标题|none|
+|»» source|string|true|none|来源|none|
+|»» tags|[string]|true|none|标签|部分可识别的标签|
+|»» team|string|true|none|小组|none|
+|»» torrentFileUrl|string|true|none|种子文件URL|可从中获取种子文件|
+|»» videoCodec|string|true|none|视频编码|可在static/abbreviation.json自定义|
+|»» videoFormat|string|true|none|分辨率|可在static/abbreviation.json自定义|
+|» message|string|true|none||none|
+|» statusCode|string|true|none||none|
+
+## POST 重命名文件夹
+
+POST /api/renameFolder
+
+### 请求参数
+
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|folderPath|query|string| 否 |当前文件夹路径|
+|newFolderName|query|string| 否 |新文件夹名称|
+
+> 返回示例
+
+> 200 Response
+
+```json
+{
+  "message": "string",
+  "statusCode": "OK",
+  "data": {
+    "newFolderPath": "string"
+  }
+}
+```
+
+### 返回结果
+
+|状态码|状态码含义|说明|数据模型|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+
+### 返回数据结构
+
+状态码 **200**
+
+|名称|类型|必选|约束|中文名|说明|
+|---|---|---|---|---|---|
+|» message|string|true|none|提示信息|用于返回提示信息|
+|» statusCode|string|true|none|状态码|提示程序运行状态|
+|» data|object|true|none||none|
+|»» newFolderPath|string|true|none|新文件夹路径|none|
 
 #### 枚举值
 
